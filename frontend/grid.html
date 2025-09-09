@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <title>Grid</title>
+        <link rel="stylesheet" href="grid.css">
+        <style>                
+        .temp {
+            border: 2px solid rgb(123, 4, 68);
+            width: 50%;
+            margin-top: 10%;
+            padding: 20px;
+            background-color: rgb(79, 179, 178);
+            border-radius: 10px;
+        }
+        .form{
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            grid-gap: 10px;
+        }
+        button{
+            grid-column: span 2;
+            padding: 10px;
+            background-color: rgb(225, 126, 109);
+            color: rgb(145, 226, 191);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        /* hover effect */
+        button:hover {
+            background-color: rgb(120, 70, 90);
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+        </style>
+    </head>
+    <body>
+        <center>
+        <div class="temp">
+            <form class="form">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+
+                <label for="gender">Gender</label>
+                <input></input>
+                <input type="radio" id="male" name="gender" value="Male">Male</button>
+                <input type="radio" id="female" name="gender" value="Female">Female</button>
+                <input type="radio" id="others" name="gender" value="others">Others</button>
+
+                <label for="Hobbies">Hobbies</label>
+                <input></input>
+                <input type="radio" id="Reading Books" name="Hobbies" value="Reading Books">Reading Books</button>
+                <input type="radio" id="Painting" name="Hobbies" value="Painting">Painting</button>
+                <input type="radio" id="Dancing" name="Hobbies" value="Dancing">Dancing</button>
+
+                <label for="password">Password</label>
+                <input type="text" id="password" name="password">
+
+                <button type="submit" value="Submit">Submit</button>
+            </form>
+        </div>
+        </center>
+    </body>
+</html>
