@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Joke Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #58a3b4;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #7976ac;
+    }
+    #joke-box {
+      background: #c9a8a8;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      width: 60%;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+    #setup {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #444;
+    }
+    #punchline {
+      font-style: italic;
+      color: #666;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #error {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>😂 Random Joke Generator</h1>
+
+  <div id="joke-box">
+    <p id="setup">Click "Get Joke" to see something funny!</p>
+    <p id="punchline"></p>
+    <p id="error"></p>
+  </div>
+
+  <button onclick="getJoke()">Get Joke</button>
+  <button onclick="getJoke()">Next Joke</button>
+
+  <script>
+    // Function to fetch joke from API
+    async function getJoke() {
+      try {
+        // Clear old error message
+        document.getElementById("error").textContent = "";
+
+        // Fetch data from the joke API
+        let response = await fetch("https://official-joke-api.appspot.com/random_joke");
+
+        // If API fails
+        if (!response.ok) {
+          throw new Error("API Error");
+        }
+
+        // Convert response to JSON
+        let jokeData = await response.json();
+
+        // Call function to display the joke
+        displayJoke(jokeData);
+      } catch (error) {
+        // Show error message if fetch fails
+        document.getElementById("setup").textContent = "";
+        document.getElementById("punchline").textContent = "";
+        document.getElementById("error").textContent = "Couldn't fetch a joke, try again!";
+      }
+    }
+
+    // Function to update the DOM with the joke
+    function displayJoke(joke) {
+      document.getElementById("setup").textContent = joke.setup;
+      document.getElementById("punchline").textContent = joke.punchline;
+    }
+  </script>
+
+</body>
+</html>
